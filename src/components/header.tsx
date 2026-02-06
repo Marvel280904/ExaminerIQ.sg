@@ -1,10 +1,9 @@
 "use client";
 
 import Link from "next/link";
-import { Brain, Menu, X } from "lucide-react";
+import { GraduationCap, Menu, X } from "lucide-react";
 import { useState } from "react";
 import { Button } from "@/components/ui/button";
-import { cn } from "@/lib/utils";
 
 export default function Header() {
     const [isMenuOpen, setIsMenuOpen] = useState(false);
@@ -12,20 +11,20 @@ export default function Header() {
     const navLinks = [
         { name: "Home", href: "/" },
         { name: "How It Works", href: "#how-it-works" },
-        { name: "Feedback Types", href: "#feedback-types" },
+        { name: "Pricing", href: "#pricing" },
         { name: "FAQ", href: "#faq" },
     ];
 
     return (
-        <header className="fixed top-0 left-0 right-0 z-50 rounded-b-full bg-black/5 backdrop-blur-md border-b border-slate-100">
+        <header className="fixed top-0 left-0 right-0 z-50 bg-white/80 backdrop-blur-md border-b border-slate-200">
             <div className="container mx-auto px-8 md:px-20 h-16 flex items-center justify-between">
                 {/* Logo */}
                 <Link href="/" className="flex items-center gap-2">
-                    <div className="w-8 h-8 rounded-full bg-gradient-to-br from-blue-500 to-purple-600 flex items-center justify-center text-white">
-                        <Brain size={18} />
+                    <div className="w-8 h-8 rounded-full bg-gradient-to-br from-[#15C39A] to-indigo-500 flex items-center justify-center text-white">
+                        <GraduationCap size={18} />
                     </div>
-                    <span className="font-bold text-2xl bg-clip-text text-transparent bg-gradient-to-r from-blue-600 to-purple-600">
-                        EssayAI
+                    <span className="font-bold text-2xl bg-clip-text text-transparent bg-gradient-to-r from-[#15C39A] to-indigo-500">
+                        ExaminerIQ
                     </span>
                 </Link>
 
@@ -41,7 +40,7 @@ export default function Header() {
                         </Link>
                     ))}
                     <Button>
-                        🎯 Mark Your Essay
+                        Get Started Free
                     </Button>
                 </nav>
 
@@ -56,7 +55,7 @@ export default function Header() {
 
             {/* Mobile Navigation */}
             {isMenuOpen && (
-                <div className="lg:hidden absolute md:px-20 top-16 left-0 right-0 bg-white rounded-b-3xl border-b border-slate-100 p-4 flex flex-col gap-4 shadow-lg animate-in slide-in-from-top-5">
+                <div className="lg:hidden absolute md:px-20 top-16 left-0 right-0 bg-white rounded-b-3xl border-b border-slate-200 p-4 flex flex-col gap-4 shadow-lg animate-in slide-in-from-top-5">
                     {navLinks.map((link) => (
                         <Link
                             key={link.name}
@@ -67,7 +66,7 @@ export default function Header() {
                             {link.name}
                         </Link>
                     ))}
-                    <Button className="w-full justify-center">Mark Your Essay</Button>
+                    <Button className="w-full justify-center">Get Started Free</Button>
                 </div>
             )}
         </header>

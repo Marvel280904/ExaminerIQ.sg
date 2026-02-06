@@ -6,43 +6,43 @@ import { motion } from "framer-motion";
 const steps = [
     {
         icon: Pencil,
-        title: "Write Your Essay",
+        title: "Paste Your Essay",
         description:
-            "Write your GP essay and the question into EssayAI. Works with any 8881 topic: society, politics, technology, environment, arts.",
-        color: "from-blue-400 to-blue-600",
-        shadow: "shadow-blue-500/30",
+            "Paste your essay and select your exam board and subject. History, English Lit, Politics, Sociology, and more.",
+        color: "from-[#15C39A] to-emerald-600",
+        shadow: "shadow-[#15C39A]/30",
     },
     {
         icon: Bot,
-        title: "AI Agents Analyse",
+        title: "AI Examiners Analyse",
         description:
-            "6 specialists run in parallel: question analysis, content evaluation, language evaluation, holistic marking, language correction, and content improvement.",
-        color: "from-purple-400 to-purple-600",
-        shadow: "shadow-purple-500/30",
+            "4 specialist AO agents plus a holistic examiner run in parallel, calibrated to your board's mark scheme.",
+        color: "from-indigo-400 to-indigo-600",
+        shadow: "shadow-indigo-500/30",
     },
     {
         icon: FileText,
-        title: "Get Detailed Feedback",
+        title: "Get Your Examiner Report",
         description:
-            "See your grade (A-E, /50), examiner report, top strengths, areas to improve, inline corrections, rewritten passages, and what would make this an A.",
-        color: "from-pink-400 to-pink-600",
-        shadow: "shadow-pink-500/30",
+            "Band grade, AO-by-AO scores, top strengths, priority improvements, and a targeted action plan.",
+        color: "from-purple-400 to-purple-600",
+        shadow: "shadow-purple-500/30",
     },
 ];
 
 export default function StepsSection() {
     return (
-        <section className="py-20 px-6 md:px-24 bg-gradient-to-br from-blue-50 to-purple-100">
+        <section id="how-it-works" className="py-20 px-6 md:px-24 bg-slate-50">
             <div className="container mx-auto">
                 <div className="text-center mb-16 space-y-4">
                     <h2 className="text-3xl md:text-5xl font-bold text-slate-900">
                         From Essay to Feedback in{" "}
-                        <span className="text-transparent bg-clip-text bg-gradient-to-r from-blue-500 to-purple-500">
+                        <span className="text-transparent bg-clip-text bg-gradient-to-r from-[#15C39A] to-indigo-500">
                             3 Steps
                         </span>
                     </h2>
                     <p className="text-slate-600 text-xl">
-                        Simple steps to get detailed feedback on your essay
+                        Simple enough for revision night. Powerful enough for coursework.
                     </p>
                 </div>
 

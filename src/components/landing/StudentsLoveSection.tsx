@@ -1,36 +1,36 @@
 "use client";
 
-import { BookOpen, Zap, Brain, Target } from "lucide-react";
+import { Target, Zap, Brain, Shield } from "lucide-react";
 import { motion } from "framer-motion";
 
 const features = [
     {
-        icon: BookOpen,
-        color: "text-blue-500",
-        bg: "bg-blue-50",
-        title: "8881 Syllabus-Calibrated",
-        description: "Aligned to SEAB marking scheme. Official band descriptors built in.",
+        icon: Target,
+        color: "text-[#15C39A]",
+        bg: "bg-green-50",
+        title: "AO-Aligned Marking",
+        description: "Every mark maps to AO1-AO4. Feedback your examiner would give.",
     },
     {
         icon: Zap,
-        color: "text-yellow-500",
-        bg: "bg-yellow-50",
-        title: "20–30 Second Turnaround",
-        description: "With 6 AI agents. Get feedback faster than reading your essay.",
+        color: "text-amber-500",
+        bg: "bg-amber-50",
+        title: "90-Second Turnaround",
+        description: "Multiple specialist agents work in parallel. Full report in under 2 minutes.",
     },
     {
         icon: Brain,
         color: "text-purple-500",
         bg: "bg-purple-50",
-        title: "12 Types of Feedback",
-        description: "Content, grammar, ideas, structure, vocabulary, and more.",
+        title: "Iterative Improvement",
+        description: "Resubmit, compare scores, track progress across attempts.",
     },
     {
-        icon: Target,
-        color: "text-green-500",
-        bg: "bg-green-50",
-        title: "Clear Score Matrix",
-        description: "Clear score matrix based on 8881 Syllabus-Calibrated standards.",
+        icon: Shield,
+        color: "text-indigo-500",
+        bg: "bg-indigo-50",
+        title: "Multi-Board Support",
+        description: "Cambridge CIE, Edexcel, AQA, OCR. Select your board, get calibrated feedback.",
     },
 ];
 
@@ -40,15 +40,14 @@ export default function StudentsLoveSection() {
             <div className="container mx-auto space-y-12">
                 {/* Header */}
                 <div className="text-center space-y-4 relative">
-                    <div className="absolute top-1/2 left-1/2 -translate-x-1/2 -translate-y-1/2 w-[70%] h-[60%] bg-gradient-to-r from-blue-400/50 to-purple-400/50 blur-3xl rounded-full pointer-events-none" />
                     <h2 className="text-3xl md:text-5xl font-bold text-slate-900">
-                        Why Students Love{" "}
-                        <span className="text-transparent bg-clip-text bg-gradient-to-r from-blue-500 to-purple-500">
-                            EssayAI
+                        Why Students Choose{" "}
+                        <span className="text-transparent bg-clip-text bg-gradient-to-r from-[#15C39A] to-indigo-500">
+                            ExaminerIQ
                         </span>
                     </h2>
                     <p className="text-slate-600 text-xl">
-                        Everything you need to write amazing essays
+                        Everything you need to ace your A-Level essays
                     </p>
                 </div>
 

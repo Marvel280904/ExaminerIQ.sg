@@ -14,8 +14,8 @@ const geistMono = Geist_Mono({
 });
 
 export const metadata: Metadata = {
-  title: "EssayAI - Write Better Essays",
-  description: "Instant feedback and AI magic for your essays.",
+  title: "ExaminerIQ — Examiner-Grade A-Level Feedback in 90 Seconds",
+  description: "AI-powered essay assessment aligned to Cambridge CIE, Edexcel, AQA, and OCR mark schemes. Get detailed examiner feedback in 90 seconds.",
 };
 
 export default function RootLayout({

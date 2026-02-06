@@ -14,7 +14,7 @@ const Button = React.forwardRef<HTMLButtonElement, ButtonProps>(
             <Comp
                 className={cn(
                     "inline-flex items-center justify-center whitespace-nowrap rounded-full text-md font-medium ring-offset-white transition-colors focus-visible:outline-none focus-visible:ring-2 focus-visible:ring-slate-950 focus-visible:ring-offset-2 disabled:pointer-events-none disabled:opacity-50",
-                    "bg-gradient-to-r from-blue-400 to-purple-500 text-white hover:opacity-90 hover:scale-105 transition-all px-6 py-2.5",
+                    "bg-gradient-to-r from-[#15C39A] to-indigo-500 text-white hover:opacity-90 hover:scale-105 transition-all px-6 py-2.5",
                     className
                 )}
                 ref={ref}
