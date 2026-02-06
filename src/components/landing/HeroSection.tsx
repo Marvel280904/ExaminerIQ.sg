@@ -8,7 +8,7 @@ import { motion } from "framer-motion";
 
 export default function HeroSection() {
     return (
-        <section className="min-h-screen pt-24 pb-12 px-4 md:px-6 flex items-center bg-gradient-to-b from-blue-50/50 to-white">
+        <section className="min-h-screen pt-24 pb-12 px-6 md:px-24 flex items-center bg-gradient-to-b from-blue-100/50 to-white">
             <div className="container mx-auto grid xl:grid-cols-2 gap-12 items-center">
                 {/* Left Column: Text & Badges */}
                 <div className="space-y-8">
