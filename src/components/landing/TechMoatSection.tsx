@@ -1,5 +1,6 @@
 "use client";
 
+import { useEffect } from "react";
 import { BookOpen, Search, Scale, AlignLeft } from "lucide-react";
 import { motion } from "framer-motion";
 
@@ -43,10 +44,23 @@ const agents = [
 ];
 
 export default function TechMoatSection() {
+    useEffect(() => {
+        // Load Spline viewer script
+        const script = document.createElement('script');
+        script.type = 'module';
+        script.src = 'https://unpkg.com/@splinetool/viewer@1.12.51/build/spline-viewer.js';
+        document.head.appendChild(script);
+
+        return () => {
+            // Cleanup script on unmount
+            document.head.removeChild(script);
+        };
+    }, []);
+
     return (
         <section className="py-20 px-6 md:px-24 bg-white">
-            <div className="container mx-auto max-w-6xl space-y-12">
-                <div className="text-center space-y-4">
+            <div className="container mx-auto max-w-6xl">
+                <div className="text-center space-y-4 z-10">
                     <h2 className="text-3xl md:text-5xl font-bold text-slate-900">
                         Not Another{" "}
                         <span className="text-transparent bg-clip-text bg-gradient-to-r from-[#15C39A] to-indigo-500">
@@ -58,7 +72,15 @@ export default function TechMoatSection() {
                     </p>
                 </div>
 
-                <div className="grid grid-cols-1 md:grid-cols-2 gap-6">
+                {/* Spline 3D Viewer */}
+                <div className="relative w-full h-[400px] md:h-[500px] z-0">
+                    {/* @ts-ignore - Spline viewer is a custom web component */}
+                    <spline-viewer url="https://prod.spline.design/5cozcY6Ld3JVvSlj/scene.splinecode"></spline-viewer>
+                    {/* Watermark Cover - Bottom Right */}
+                    <div className="absolute bottom-2 right-2 bg-white w-[150px] h-[50px] z-10"></div>
+                </div>
+
+                <div className="grid grid-cols-1 md:grid-cols-2 gap-6 z-10">
                     {agents.map((agent, index) => (
                         <motion.div
                             key={agent.ao}
@@ -88,7 +110,7 @@ export default function TechMoatSection() {
                     ))}
                 </div>
 
-                <p className="text-center text-slate-500 text-sm max-w-xl mx-auto">
+                <p className="text-center text-slate-500 text-sm max-w-xl mx-auto mt-6">
                     Unlike ChatGPT, every piece of feedback maps directly to the mark scheme your examiner uses.
                 </p>
             </div>
