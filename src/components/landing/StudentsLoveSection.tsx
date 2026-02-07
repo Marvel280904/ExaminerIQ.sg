@@ -36,17 +36,31 @@ const features = [
 
 export default function StudentsLoveSection() {
     return (
-        <section className="py-20 px-6 md:px-24">
-            <div className="container mx-auto space-y-12">
+        <section className="relative py-20 px-6 md:px-24 overflow-hidden">
+            {/* Background Image */}
+            <div
+                className="absolute inset-0 z-0"
+                style={{
+                    backgroundImage: 'url(/images/student.png)',
+                    backgroundSize: 'cover',
+                    backgroundPosition: 'center',
+                    backgroundRepeat: 'no-repeat',
+                }}
+            >
+                {/* Dark overlay for better text readability */}
+                <div className="absolute inset-0 bg-gradient-to-b from-slate-900/70 via-slate-900/60 to-slate-900/70"></div>
+            </div>
+
+            <div className="container mx-auto space-y-12 relative z-10">
                 {/* Header */}
                 <div className="text-center space-y-4 relative">
-                    <h2 className="text-3xl md:text-5xl font-bold text-slate-900">
+                    <h2 className="text-3xl md:text-5xl font-bold text-white">
                         Why Students Choose{" "}
                         <span className="text-transparent bg-clip-text bg-gradient-to-r from-[#15C39A] to-indigo-500">
                             ExaminerIQ
                         </span>
                     </h2>
-                    <p className="text-slate-600 text-xl">
+                    <p className="text-white/70 text-xl">
                         Everything you need to ace your A-Level essays
                     </p>
                 </div>
@@ -60,7 +74,7 @@ export default function StudentsLoveSection() {
                             whileInView={{ opacity: 1, y: 0 }}
                             viewport={{ once: true }}
                             transition={{ delay: index * 0.1, duration: 0.5 }}
-                            className="bg-slate-50 rounded-2xl p-6 shadow-sm border border-slate-100 flex flex-col items-center justify-center text-center hover:shadow-lg hover:scale-105 transition-all duration-300 group"
+                            className="bg-gradient-to-b from-blue-100/50 to-white rounded-2xl p-6 shadow-sm border border-slate-100 flex flex-col items-center justify-center text-center hover:shadow-lg hover:scale-105 transition-all duration-300 group"
                         >
                             <div
                                 className={`w-12 h-12 rounded-xl ${feature.bg} flex items-center justify-center mb-4 group-hover:scale-110 transition-transform duration-300`}
