@@ -60,7 +60,14 @@ export default function TechMoatSection() {
     return (
         <section className="py-20 px-6 md:px-24 bg-white">
             <div className="container mx-auto max-w-6xl">
-                <div className="text-center space-y-4 z-10">
+                {/* Header */}
+                <motion.div
+                    className="text-center space-y-4 z-10"
+                    initial={{ opacity: 0, y: 30 }}
+                    whileInView={{ opacity: 1, y: 0 }}
+                    viewport={{ once: true }}
+                    transition={{ duration: 0.8, ease: "easeOut" }}
+                >
                     <h2 className="text-3xl md:text-5xl font-bold text-slate-900">
                         Not Another{" "}
                         <span className="text-transparent bg-clip-text bg-gradient-to-r from-[#15C39A] to-indigo-500">
@@ -70,17 +77,23 @@ export default function TechMoatSection() {
                     <p className="text-slate-600 text-xl max-w-2xl mx-auto">
                         ExaminerIQ runs a team of specialist AI agents, each calibrated to a specific Assessment Objective.
                     </p>
-                </div>
+                </motion.div>
 
                 {/* Spline 3D Viewer */}
-                <div className="relative w-full h-[400px] md:h-[500px] z-0">
+                <motion.div
+                    className="relative w-full h-[400px] md:h-[500px] z-0"
+                    initial={{ opacity: 0, scale: 0.9 }}
+                    whileInView={{ opacity: 1, scale: 1 }}
+                    viewport={{ once: true }}
+                    transition={{ duration: 1, ease: "easeOut", delay: 0.2 }}
+                >
                     {/* @ts-ignore - Spline viewer is a custom web component */}
                     <spline-viewer url="https://prod.spline.design/5cozcY6Ld3JVvSlj/scene.splinecode"></spline-viewer>
                     {/* Watermark Cover - Bottom Right */}
                     <div className="absolute bottom-2 right-2 bg-white w-[150px] h-[50px] z-10"></div>
-                </div>
+                </motion.div>
 
-                <div className="grid grid-cols-1 md:grid-cols-2 gap-6 z-10">
+                <div className="grid grid-cols-1 lg:grid-cols-2 gap-6 z-10">
                     {agents.map((agent, index) => (
                         <motion.div
                             key={agent.ao}
@@ -99,9 +112,9 @@ export default function TechMoatSection() {
                                         <span className={`text-xs font-bold ${agent.color} bg-slate-100 px-2 py-0.5 rounded-full`}>
                                             {agent.ao}
                                         </span>
-                                        <h3 className="font-bold text-slate-900 text-lg">{agent.title}</h3>
+                                        <h3 className="font-bold text-slate-900 text-xl">{agent.title}</h3>
                                     </div>
-                                    <p className="text-slate-600 text-sm leading-relaxed">
+                                    <p className="text-slate-600 text-md leading-relaxed">
                                         {agent.description}
                                     </p>
                                 </div>
@@ -110,7 +123,7 @@ export default function TechMoatSection() {
                     ))}
                 </div>
 
-                <p className="text-center text-slate-500 text-sm max-w-xl mx-auto mt-6">
+                <p className="text-center text-slate-500 text-md max-w-xl mx-auto mt-6">
                     Unlike ChatGPT, every piece of feedback maps directly to the mark scheme your examiner uses.
                 </p>
             </div>

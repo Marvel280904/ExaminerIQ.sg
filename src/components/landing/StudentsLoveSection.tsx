@@ -38,22 +38,35 @@ export default function StudentsLoveSection() {
     return (
         <section className="relative py-20 px-6 md:px-24 overflow-hidden">
             {/* Background Image */}
-            <div
+            <motion.div
                 className="absolute inset-0 z-0"
-                style={{
-                    backgroundImage: 'url(/images/student.png)',
-                    backgroundSize: 'cover',
-                    backgroundPosition: 'center',
-                    backgroundRepeat: 'no-repeat',
-                }}
+                initial={{ scale: 1.2 }}
+                whileInView={{ scale: 1 }}
+                viewport={{ once: true }}
+                transition={{ duration: 2, ease: "easeOut" }}
             >
+                <div
+                    className="absolute inset-0"
+                    style={{
+                        backgroundImage: 'url(/images/student.png)',
+                        backgroundSize: 'cover',
+                        backgroundPosition: 'center',
+                        backgroundRepeat: 'no-repeat',
+                    }}
+                />
                 {/* Dark overlay for better text readability */}
                 <div className="absolute inset-0 bg-gradient-to-b from-slate-900/70 via-slate-900/60 to-slate-900/70"></div>
-            </div>
+            </motion.div>
 
             <div className="container mx-auto space-y-12 relative z-10">
                 {/* Header */}
-                <div className="text-center space-y-4 relative">
+                <motion.div
+                    className="text-center space-y-4 relative"
+                    initial={{ opacity: 0, y: 30 }}
+                    whileInView={{ opacity: 1, y: 0 }}
+                    viewport={{ once: true }}
+                    transition={{ duration: 0.8, ease: "easeOut" }}
+                >
                     <h2 className="text-3xl md:text-5xl font-bold text-white">
                         Why Students Choose{" "}
                         <span className="text-transparent bg-clip-text bg-gradient-to-r from-[#15C39A] to-indigo-500">
@@ -63,7 +76,7 @@ export default function StudentsLoveSection() {
                     <p className="text-white/70 text-xl">
                         Everything you need to ace your A-Level essays
                     </p>
-                </div>
+                </motion.div>
 
                 {/* Grid */}
                 <div className="grid grid-cols-1 md:grid-cols-2 xl:grid-cols-4 gap-6">

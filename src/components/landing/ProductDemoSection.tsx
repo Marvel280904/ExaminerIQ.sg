@@ -57,14 +57,21 @@ export default function ProductDemoSection() {
     return (
         <section className="py-20 px-6 md:px-24 bg-slate-50">
             <div className="container mx-auto max-w-6xl">
-                <div className="text-center mb-16 space-y-4">
+                {/* Header */}
+                <motion.div
+                    className="text-center mb-16 space-y-4"
+                    initial={{ opacity: 0, y: 30 }}
+                    whileInView={{ opacity: 1, y: 0 }}
+                    viewport={{ once: true }}
+                    transition={{ duration: 0.8, ease: "easeOut" }}
+                >
                     <h2 className="text-3xl md:text-5xl font-bold text-slate-900">
                         See Your Feedback{" "}
                         <span className="text-transparent bg-clip-text bg-gradient-to-r from-[#15C39A] to-indigo-500">
                             Before You Commit
                         </span>
                     </h2>
-                </div>
+                </motion.div>
 
                 <div className="grid grid-cols-1 lg:grid-cols-2 gap-12 items-center">
                     {/* Left: Mock Report Card */}

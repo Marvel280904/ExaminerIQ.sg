@@ -9,7 +9,6 @@ import NeedsSection from "@/components/landing/NeedsSection";
 import TokenSystemSection from "@/components/landing/TokenSystemSection";
 import PricingSection from "@/components/landing/PricingSection";
 import FAQSection from "@/components/landing/FAQSection";
-import FooterSection from "@/components/landing/FooterSection";
 
 const siteUrl = "https://examineriq.sg";
 
@@ -176,7 +175,6 @@ export default function Home() {
         <TokenSystemSection />
         <PricingSection />
         <FAQSection />
-        <FooterSection />
       </main>
     </>
   );

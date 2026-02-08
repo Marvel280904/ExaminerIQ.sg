@@ -1,7 +1,7 @@
 import Link from "next/link";
 import { GraduationCap } from "lucide-react";
 
-export default function FooterSection() {
+export default function Footer() {
     return (
         <footer className="bg-slate-900 text-white py-16 px-6 md:px-24">
             <div className="container mx-auto max-w-6xl">
@@ -51,7 +51,7 @@ export default function FooterSection() {
 
                 <div className="mt-12 pt-8 border-t border-slate-800 text-center">
                     <p className="text-slate-500 text-sm">
-                        &copy; 2025 ExaminerIQ. All rights reserved.
+                        &copy; 2026 ExaminerIQ. All rights reserved.
                     </p>
                 </div>
             </div>

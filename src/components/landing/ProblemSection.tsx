@@ -156,7 +156,7 @@ export default function ProblemSection() {
                             Average wait for essay feedback
                         </p>
 
-                        <ul className="space-y-3 text-red-700 text-sm">
+                        <ul className="space-y-3 text-red-700 text-md">
                             {[
                                 "Context decay — you forget what you wrote",
                                 "Same mistakes repeated across multiple essays"
@@ -244,7 +244,7 @@ export default function ProblemSection() {
                             Detailed examiner-grade feedback
                         </p>
 
-                        <ul className="space-y-3 text-[#027E6F] text-sm">
+                        <ul className="space-y-3 text-[#027E6F] text-md">
                             {[
                                 "Immediate iteration while context is fresh",
                                 "Target band tracking across attempts"

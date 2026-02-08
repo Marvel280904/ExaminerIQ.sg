@@ -4,13 +4,19 @@ import { Button } from "@/components/ui/button";
 import { Input } from "@/components/ui/input";
 import { Textarea } from "@/components/ui/textarea";
 import { Sparkles, Pencil, BookOpen, Lightbulb, Brain, Star } from "lucide-react";
+import { motion } from "framer-motion";
 
 export default function HeroSection() {
     return (
         <section className="min-h-screen pt-24 pb-12 px-6 md:px-24 flex items-center bg-gradient-to-b from-[#15C39A]/5 to-white">
             <div className="container mx-auto grid xl:grid-cols-2 gap-12 items-center">
                 {/* Left Column: Text & Badges */}
-                <div className="space-y-8">
+                <motion.div
+                    className="space-y-8"
+                    initial={{ opacity: 0, x: -50 }}
+                    animate={{ opacity: 1, x: 0 }}
+                    transition={{ duration: 0.8, ease: "easeOut" }}
+                >
                     <div className="space-y-4 text-center xl:text-left">
                         <h1 className="text-4xl md:text-5xl lg:text-7xl font-bold tracking-tight text-slate-900 leading-[1.1]">
                             Every A-Level Essay Deserves an Examiner.{" "}
@@ -66,10 +72,15 @@ export default function HeroSection() {
                             <Star className="w-8 h-8 text-[#15C39A] fill-[#15C39A]/20 rotate-12" />
                         </AnimatedIcon>
                     </div>
-                </div>
+                </motion.div>
 
                 {/* Right Column: Form Card */}
-                <div className="relative">
+                <motion.div
+                    className="relative"
+                    initial={{ opacity: 0, scale: 0.95 }}
+                    animate={{ opacity: 1, scale: 1 }}
+                    transition={{ duration: 0.8, ease: "easeOut", delay: 0.2 }}
+                >
                     {/* Background decorative blob */}
                     <div className="absolute -inset-1 bg-gradient-to-r from-[#15C39A]/30 to-indigo-300/30 rounded-[2rem] blur-2xl opacity-30" />
 
@@ -98,7 +109,7 @@ export default function HeroSection() {
                             10 free submissions per day. No account required.
                         </p>
                     </div>
-                </div>
+                </motion.div>
             </div>
         </section>
     );
@@ -106,8 +117,19 @@ export default function HeroSection() {
 
 function AnimatedIcon({ children, delay }: { children: React.ReactNode; delay: number }) {
     return (
-        <div className="hover:-translate-y-2 transition-transform duration-300 cursor-pointer animate-in fade-in zoom-in duration-700 fill-mode-backwards" style={{ animationDelay: `${delay * 1000}ms` }}>
+        <motion.div
+            className="cursor-pointer"
+            initial={{ opacity: 0, scale: 0.5 }}
+            animate={{ opacity: 1, scale: 1 }}
+            whileHover={{ y: -8, scale: 1.1 }}
+            transition={{
+                delay,
+                type: "spring",
+                stiffness: 260,
+                damping: 20
+            }}
+        >
             {children}
-        </div>
+        </motion.div>
     );
 }

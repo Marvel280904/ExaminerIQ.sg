@@ -41,52 +41,74 @@ export default function FAQSection() {
     return (
         <section id="faq" className="py-20 px-6 md:px-24 bg-white">
             <div className="container mx-auto max-w-3xl space-y-12">
-                <div className="text-center space-y-4">
+                {/* Header */}
+                <motion.div
+                    className="text-center space-y-4"
+                    initial={{ opacity: 0, y: 30 }}
+                    whileInView={{ opacity: 1, y: 0 }}
+                    viewport={{ once: true }}
+                    transition={{ duration: 0.8, ease: "easeOut" }}
+                >
                     <h2 className="text-3xl md:text-5xl font-bold text-slate-900">
                         Frequently Asked Questions
                     </h2>
-                </div>
+                </motion.div>
 
-                <div className="space-y-3">
+                {/* FAQ */}
+                <div className="space-y-4">
                     {faqs.map((faq, index) => (
-                        <div
+                        <motion.div
                             key={index}
-                            className="bg-white border border-slate-200 rounded-xl overflow-hidden"
+                            initial={{ opacity: 0, y: 20 }}
+                            whileInView={{ opacity: 1, y: 0 }}
+                            viewport={{ once: true }}
+                            transition={{ delay: index * 0.1, duration: 0.5, ease: "easeOut" }}
+                            className={`relative rounded-xl overflow-hidden ${openIndex === index
+                                    ? "p-[1.5px] bg-gradient-to-r from-[#15C39A] to-indigo-500 shadow-lg"
+                                    : "bg-white border border-slate-200 shadow-sm hover:border-slate-300"
+                                }`}
                         >
-                            <button
-                                onClick={() => setOpenIndex(openIndex === index ? null : index)}
-                                onKeyDown={(e) => {
-                                    if (e.key === "Enter" || e.key === " ") {
-                                        e.preventDefault();
-                                        setOpenIndex(openIndex === index ? null : index);
-                                    }
-                                }}
-                                className="w-full flex items-center justify-between p-5 text-left hover:bg-slate-50 transition-colors"
-                            >
-                                <span className="font-semibold text-slate-900 pr-4">{faq.question}</span>
-                                <motion.div
-                                    animate={{ rotate: openIndex === index ? 180 : 0 }}
-                                    transition={{ duration: 0.2 }}
+                            <div className="bg-white rounded-[10px] overflow-hidden">
+                                <button
+                                    onClick={() => setOpenIndex(openIndex === index ? null : index)}
+                                    onKeyDown={(e) => {
+                                        if (e.key === "Enter" || e.key === " ") {
+                                            e.preventDefault();
+                                            setOpenIndex(openIndex === index ? null : index);
+                                        }
+                                    }}
+                                    className="w-full flex items-center justify-between p-5 text-left hover:bg-slate-50 transition-colors"
                                 >
-                                    <ChevronDown className="w-5 h-5 text-slate-400 flex-shrink-0" />
-                                </motion.div>
-                            </button>
-                            <AnimatePresence>
-                                {openIndex === index && (
+                                    <span className={`font-semibold pr-4 transition-colors ${openIndex === index ? "text-[#15C39A]" : "text-slate-900"}`}>
+                                        {faq.question}
+                                    </span>
                                     <motion.div
-                                        initial={{ height: 0, opacity: 0 }}
-                                        animate={{ height: "auto", opacity: 1 }}
-                                        exit={{ height: 0, opacity: 0 }}
-                                        transition={{ duration: 0.2 }}
-                                        className="overflow-hidden"
+                                        animate={{
+                                            rotate: openIndex === index ? 180 : 0,
+                                            scale: openIndex === index ? 1.2 : 1
+                                        }}
+                                        transition={{ duration: 0.3, ease: "backOut" }}
                                     >
-                                        <p className="px-5 pb-5 text-slate-600 leading-relaxed">
-                                            {faq.answer}
-                                        </p>
+                                        <ChevronDown className={`w-5 h-5 transition-colors ${openIndex === index ? "text-[#15C39A]" : "text-slate-400"}`} />
                                     </motion.div>
-                                )}
-                            </AnimatePresence>
-                        </div>
+                                </button>
+                                <AnimatePresence>
+                                    {openIndex === index && (
+                                        <motion.div
+                                            initial={{ height: 0, opacity: 0 }}
+                                            animate={{ height: "auto", opacity: 1 }}
+                                            exit={{ height: 0, opacity: 0 }}
+                                            transition={{ duration: 0.3, ease: "easeInOut" }}
+                                            className="overflow-hidden"
+                                        >
+                                            <div className="px-5 pb-5 text-slate-600 leading-relaxed border-t border-slate-50 pt-2">
+                                                {faq.answer}
+                                            </div>
+                                        </motion.div>
+                                    )}
+                                </AnimatePresence>
+                            </div>
+                        </motion.div>
                     ))}
                 </div>
             </div>
